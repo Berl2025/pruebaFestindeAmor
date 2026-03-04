@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Festín de Amor — Pastelería Artesanal · SCZ</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream:   '#FDF8F3',
+            warm:    '#FAF4EE',
+            rose:    '#C45E6E',
+            blush:   '#E8A4B0',
+            pinklt:  '#F9EEF1',
+            brown:   '#6B3F2A',
+            caramel: '#C8813B',
+            gold:    '#D4A84B',
+            muted:   '#8A6B72',
+            ink:     '#1A1010',
+          },
+          fontFamily: {
+            serif:  ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans:   ['"Jost"', 'sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 12px 36px rgba(196,94,110,0.10)',
+            'cardHov': '0 20px 52px rgba(196,94,110,0.18)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-cream text-ink font-sans font-light overflow-x-hidden">
+
+  <!-- ═══════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════ -->
+  <nav id="navbar"
+       class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between
+              px-14 py-5 bg-cream/95 backdrop-blur-md border-b border-rose/10
+              transition-all duration-300">
+
+    <a href="#inicio" class="font-serif text-2xl font-semibold text-rose tracking-wide no-underline">
+      Festín <span class="italic text-caramel">de Amor</span>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="hidden md:flex items-center gap-8 list-none">
+      <li><a href="#categorias" class="nav-link">Menú</a></li>
+      <li><a href="#nosotros"   class="nav-link">Nosotros</a></li>
+      <li><a href="#pedidos"    class="nav-link">Pedidos</a></li>
+      <li><a href="#testimonios"class="nav-link">Reseñas</a></li>
+      <li><a href="#contacto"   class="nav-link">Contacto</a></li>
+      <li>
+        <button onclick="openAdminLogin()"
+                class="border border-rose/30 text-muted px-4 py-2 text-xs
+                       tracking-widest uppercase font-sans hover:border-rose
+                       hover:text-rose transition-all duration-200">
+          ✏️ Editar
+        </button>
+      </li>
+    </ul>
+
+    <!-- Mobile hamburger -->
+    <button id="mobileMenuBtn"
+            class="md:hidden flex flex-col gap-1.5 p-2"
+            onclick="toggleMobileMenu()">
+      <span class="w-6 h-0.5 bg-ink block transition-all"></span>
+      <span class="w-6 h-0.5 bg-ink block transition-all"></span>
+      <span class="w-4 h-0.5 bg-ink block transition-all"></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu"
+       class="hidden fixed top-[65px] left-0 right-0 z-40 bg-cream/98
+              border-b border-rose/10 shadow-lg py-6 px-8 flex flex-col gap-4">
+    <a href="#categorias"  class="nav-link-mob" onclick="closeMobileMenu()">Menú</a>
+    <a href="#nosotros"    class="nav-link-mob" onclick="closeMobileMenu()">Nosotros</a>
+    <a href="#pedidos"     class="nav-link-mob" onclick="closeMobileMenu()">Pedidos</a>
+    <a href="#testimonios" class="nav-link-mob" onclick="closeMobileMenu()">Reseñas</a>
+    <a href="#contacto"    class="nav-link-mob" onclick="closeMobileMenu()">Contacto</a>
+    <button onclick="openAdminLogin(); closeMobileMenu()"
+            class="text-left text-xs uppercase tracking-widest text-muted mt-2">
+      ✏️ Panel de edición
+    </button>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════ -->
+  <section id="inicio"
+           class="relative h-screen flex flex-col items-center justify-center overflow-hidden pt-20">
+
+    <!-- Fondo -->
+    <div class="absolute inset-0 bg-ink">
+      <div id="heroPlaceholder"
+           class="absolute inset-0 flex items-center justify-center
+                  text-white/5 font-serif italic text-sm tracking-widest
+                  bg-gradient-to-br from-[#3a1a20] via-[#1a0d10] to-[#0d0508]">
+        Sube tu imagen desde el panel ✏️ Editar
+      </div>
+      <img id="heroImg" src="" alt="Hero" class="absolute inset-0 w-full h-full object-cover opacity-70 hidden" />
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-b from-ink/50 via-ink/15 to-ink/65 z-10"></div>
+
+    <!-- Contenido -->
+    <div class="relative z-20 text-center text-white px-6 max-w-3xl">
+      <p class="hero-label text-xs tracking-[0.35em] uppercase text-blush mb-5">
+        ✨ Pastelería Artesanal · Santa Cruz, Bolivia
+      </p>
+      <h1 class="hero-title font-serif font-light leading-none mb-6"
+          style="font-size: clamp(3rem, 8vw, 6.5rem)">
+        Los sueños<br>
+        <em class="italic text-blush">también se hornean</em>
+      </h1>
+      <p class="hero-sub text-sm text-white/60 leading-relaxed mb-12 max-w-sm mx-auto">
+        Bienvenidos a Festín de Amor, donde cada bocado sabe a cariño. 🍓<br>
+        Pedidos por DM — Santa Cruz, Bolivia.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center hero-btns">
+        <a href="#categorias" class="btn-primary">Ver nuestro menú</a>
+        <a href="#contacto"   class="btn-outline">Hacer un pedido</a>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="scroll-hint absolute bottom-8 left-1/2 -translate-x-1/2 z-20
+                flex flex-col items-center gap-2 text-white/35
+                text-[0.6rem] tracking-[0.22em] uppercase">
+      <span class="w-px h-10 bg-white/20 block"></span>
+      Scroll
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       CATEGORÍAS / MENÚ
+  ═══════════════════════════════════════ -->
+  <section id="categorias" class="bg-warm pt-0 pb-0">
+
+    <!-- Header -->
+    <div class="text-center px-14 pt-24 pb-14 reveal">
+      <span class="section-label">Nuestros productos</span>
+      <h2 class="section-title">Elaborados con <em class="italic text-rose">amor artesanal</em></h2>
+      <div class="divider mx-auto mt-5 mb-5"></div>
+      <p class="section-desc mx-auto">
+        Selecciona una categoría para explorar nuestros productos, preparados con ingredientes frescos cada día.
+      </p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex justify-center border-b border-rose/15 px-14 overflow-x-auto" id="catTabsContainer">
+      <button class="cat-tab active" data-cat="tortas"    onclick="showTab('tortas',this)"   >🎂 Tortas</button>
+      <button class="cat-tab"        data-cat="rollitos"  onclick="showTab('rollitos',this)"  >🌀 Rollitos</button>
+      <button class="cat-tab"        data-cat="brownies"  onclick="showTab('brownies',this)"  >🍫 Brownies</button>
+      <button class="cat-tab"        data-cat="postres"   onclick="showTab('postres',this)"   >🍮 Postres</button>
+      <button class="cat-tab"        data-cat="especiales"onclick="showTab('especiales',this)">🎁 Especiales</button>
+    </div>
+
+    <!-- Panels -->
+    <div class="cat-panel active px-14 py-16" id="panel-tortas">
+      <div class="products-grid" id="grid-tortas"></div>
+    </div>
+    <div class="cat-panel px-14 py-16" id="panel-rollitos">
+      <div class="products-grid" id="grid-rollitos"></div>
+    </div>
+    <div class="cat-panel px-14 py-16" id="panel-brownies">
+      <div class="products-grid" id="grid-brownies"></div>
+    </div>
+    <div class="cat-panel px-14 py-16" id="panel-postres">
+      <div class="products-grid" id="grid-postres"></div>
+    </div>
+    <div class="cat-panel px-14 py-16" id="panel-especiales">
+      <div class="products-grid" id="grid-especiales"></div>
+    </div>
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       NOSOTROS
+  ═══════════════════════════════════════ -->
+  <section id="nosotros"
+           class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center px-14 py-24 bg-cream">
+
+    <!-- Imagen -->
+    <div class="reveal relative">
+      <div class="overflow-hidden bg-pinklt h-[480px] flex items-center justify-center">
+        <img id="aboutImg" src="" alt="" class="w-full h-full object-cover hidden" />
+        <span id="aboutPlaceholder"
+              class="text-rose/20 font-serif italic text-sm tracking-widest">
+          Imagen del local / equipo
+        </span>
+      </div>
+      <!-- Accent decorativo -->
+      <div class="absolute -bottom-5 -right-5 w-28 h-28 bg-rose/10 -z-10"></div>
+    </div>
+
+    <!-- Texto -->
+    <div class="reveal">
+      <span class="section-label">Nuestra historia</span>
+      <h2 class="section-title">Pasión por lo <em class="italic text-rose">artesanal</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">
+        Somos una pastelería artesanal de Santa Cruz, Bolivia, nacida del sueño de compartir sabores hechos con cariño.
+        Cada producto es elaborado con ingredientes frescos, recetas propias y el amor que solo el trabajo artesanal puede ofrecer.
+      </p>
+      <p class="section-desc mt-4">
+        Desde tortas para bodas hasta rollitos de canela para el desayuno — cada bocado lleva nuestra firma. 🍓
+      </p>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 gap-5 mt-10">
+        <div class="stat-box"><div class="stat-num">100%</div><div class="stat-lbl">Artesanal</div></div>
+        <div class="stat-box"><div class="stat-num">SCZ</div><div class="stat-lbl">Santa Cruz, Bolivia</div></div>
+        <div class="stat-box"><div class="stat-num">❤️</div><div class="stat-lbl">Hecho con amor</div></div>
+        <div class="stat-box"><div class="stat-num">DM</div><div class="stat-lbl">Pedidos por mensaje</div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       PEDIDOS ESPECIALES
+  ═══════════════════════════════════════ -->
+  <section id="pedidos"
+           class="relative bg-ink text-cream text-center overflow-hidden px-14 py-24">
+    <!-- Watermark -->
+    <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+                 font-serif font-semibold text-white/[0.025] whitespace-nowrap pointer-events-none select-none"
+          style="font-size:16vw">FESTÍN</span>
+
+    <div class="relative z-10 reveal">
+      <span class="section-label" style="color:var(--tw-color-blush, #E8A4B0)">Pedidos personalizados</span>
+      <h2 class="section-title text-cream">¿Tienes una <em class="italic text-blush">ocasión especial?</em></h2>
+      <div class="divider mx-auto"></div>
+      <p class="section-desc text-white/40 mx-auto">
+        Diseñamos el postre perfecto para tu evento. Bodas, cumpleaños, regalos — lo hacemos realidad con amor.
+      </p>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 mt-16 border-t border-white/[0.07] relative z-10">
+      <div class="pedido-card">
+        <span class="text-3xl mb-5 block">💍</span>
+        <h3 class="font-serif text-xl text-blush mb-3">Bodas y Eventos</h3>
+        <p class="text-sm text-white/35 leading-relaxed">Tortas nupciales con flores naturales y detalles dorados para tu gran día.</p>
+      </div>
+      <div class="pedido-card border-l border-r border-white/[0.07]">
+        <span class="text-3xl mb-5 block">🎂</span>
+        <h3 class="font-serif text-xl text-blush mb-3">Cumpleaños</h3>
+        <p class="text-sm text-white/35 leading-relaxed">Tortas de chocolate, brigadeiro y dulce de leche — personalizadas para cualquier edad.</p>
+      </div>
+      <div class="pedido-card">
+        <span class="text-3xl mb-5 block">🎁</span>
+        <h3 class="font-serif text-xl text-blush mb-3">Regalos Dulces</h3>
+        <p class="text-sm text-white/35 leading-relaxed">Packs de brownies, rollitos y postres en cajitas listas para sorprender a alguien especial.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       TESTIMONIOS
+  ═══════════════════════════════════════ -->
+  <section id="testimonios" class="bg-pinklt text-center px-14 py-24">
+    <div class="reveal">
+      <span class="section-label">Lo que dicen</span>
+      <h2 class="section-title">Nuestros <em class="italic text-rose">clientes hablan</em></h2>
+      <div class="divider mx-auto mt-5 mb-5"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7 mt-12 reveal">
+
+      <div class="testimonial-card">
+        <div class="text-rose tracking-widest mb-4 text-sm">★★★★★</div>
+        <p class="font-serif italic text-lg leading-relaxed text-ink mb-6">
+          "Recomendado, super húmedo llenos de puro chocolate."
+        </p>
+        <div class="text-[0.68rem] uppercase tracking-widest text-muted">
+          <strong class="block text-rose font-medium mb-0.5">berlissevelasco</strong>
+          Cliente de Brownies
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="text-rose tracking-widest mb-4 text-sm">★★★★★</div>
+        <p class="font-serif italic text-lg leading-relaxed text-ink mb-6">
+          "La nececito ❤️ — La torta de chocolate brigadeiro fue increíble para el cumpleaños."
+        </p>
+        <div class="text-[0.68rem] uppercase tracking-widest text-muted">
+          <strong class="block text-rose font-medium mb-0.5">nayraboliviavelasco</strong>
+          Cliente de Tortas
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="text-rose tracking-widest mb-4 text-sm">★★★★★</div>
+        <p class="font-serif italic text-lg leading-relaxed text-ink mb-6">
+          "Los rollitos de canela son lo mejor que he probado. ¡Perfectos con el café de la mañana!"
+        </p>
+        <div class="text-[0.68rem] uppercase tracking-widest text-muted">
+          <strong class="block text-rose font-medium mb-0.5">Cliente feliz</strong>
+          Rollitos de Canela
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       CONTACTO
+  ═══════════════════════════════════════ -->
+  <section id="contacto"
+           class="grid grid-cols-1 md:grid-cols-2 gap-16 items-start px-14 py-24 bg-cream">
+
+    <!-- Info -->
+    <div class="reveal">
+      <span class="section-label">Escríbenos</span>
+      <h2 class="section-title">Haz tu <em class="italic text-rose">pedido hoy</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">Todos los pedidos se realizan con anticipación. Contáctanos y te respondemos con gusto 🍓</p>
+
+      <div class="mt-11 space-y-7">
+        <div class="flex gap-4 items-start">
+          <div class="w-10 h-10 bg-rose flex items-center justify-center text-base flex-shrink-0">📍</div>
+          <div>
+            <div class="ci-label">Ubicación</div>
+            <div class="text-sm text-ink mt-0.5">Santa Cruz de la Sierra, Bolivia</div>
+          </div>
+        </div>
+        <div class="flex gap-4 items-start">
+          <div class="w-10 h-10 bg-rose flex items-center justify-center text-base flex-shrink-0">📱</div>
+          <div>
+            <div class="ci-label">WhatsApp / DM</div>
+            <div class="text-sm text-ink mt-0.5">+591 62073017<br>@festin_de_amor</div>
+          </div>
+        </div>
+        <div class="flex gap-4 items-start">
+          <div class="w-10 h-10 bg-rose flex items-center justify-center text-base flex-shrink-0">📸</div>
+          <div>
+            <div class="ci-label">Instagram</div>
+            <a href="https://www.instagram.com/festin_de_amor/" target="_blank"
+               class="text-sm text-rose no-underline hover:text-caramel transition-colors mt-0.5 block">
+              @festin_de_amor
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulario -->
+    <div class="reveal">
+      <div class="flex flex-col gap-5">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre"></div>
+          <div class="form-group"><label>WhatsApp</label><input type="tel" placeholder="+591 ..."></div>
+        </div>
+        <div class="form-group"><label>Correo electrónico</label><input type="email" placeholder="correo@ejemplo.com"></div>
+        <div class="form-group">
+          <label>¿Qué deseas pedir?</label>
+          <select>
+            <option>Seleccionar...</option>
+            <option>Torta personalizada</option>
+            <option>Rollitos de canela</option>
+            <option>Brownies</option>
+            <option>Postres (mousse, brigadeiro)</option>
+            <option>Pack especial / Regalo</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Detalles del pedido</label>
+          <textarea placeholder="Cuéntanos qué necesitas, para cuándo y cualquier detalle especial..." class="h-28"></textarea>
+        </div>
+        <button class="btn-primary self-start px-11 py-4">Enviar pedido →</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer class="bg-ink text-white/40 px-14 pt-14 pb-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-11 pb-11 border-b border-white/[0.07]">
+      <div class="col-span-2 md:col-span-1">
+        <a href="#inicio" class="font-serif text-2xl font-semibold text-white block mb-4 no-underline">
+          Festín <span class="italic text-rose">de Amor</span>
+        </a>
+        <p class="text-sm leading-relaxed text-white/28 max-w-[190px]">
+          Los sueños también se hornean. Pastelería artesanal hecha con cariño en Santa Cruz, Bolivia.
+        </p>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Productos</h4>
+        <ul class="space-y-2.5 list-none">
+          <li><a href="#categorias" class="footer-link">Tortas</a></li>
+          <li><a href="#categorias" class="footer-link">Rollitos</a></li>
+          <li><a href="#categorias" class="footer-link">Brownies</a></li>
+          <li><a href="#categorias" class="footer-link">Postres</a></li>
+          <li><a href="#categorias" class="footer-link">Especiales</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Nosotros</h4>
+        <ul class="space-y-2.5 list-none">
+          <li><a href="#nosotros"    class="footer-link">Historia</a></li>
+          <li><a href="#pedidos"     class="footer-link">Pedidos</a></li>
+          <li><a href="#testimonios" class="footer-link">Reseñas</a></li>
+          <li><a href="#contacto"    class="footer-link">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Redes</h4>
+        <ul class="space-y-2.5 list-none">
+          <li><a href="https://www.instagram.com/festin_de_amor/" target="_blank" class="footer-link">Instagram</a></li>
+          <li><a href="#" class="footer-link">WhatsApp</a></li>
+          <li><a href="#" class="footer-link">Facebook</a></li>
+          <li><a href="#" class="footer-link">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="flex flex-col sm:flex-row justify-between items-center pt-7 gap-3 text-[0.7rem] text-white/18">
+      <span>© 2025 Festín de Amor · Todos los derechos reservados</span>
+      <span>Hecho con ❤️ y mucho azúcar · SCZ, Bolivia</span>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════
+       MODAL: LOGIN ADMIN
+  ═══════════════════════════════════════ -->
+  <div id="loginOverlay"
+       class="hidden fixed inset-0 bg-ink/80 z-[200] flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm shadow-2xl">
+      <!-- Header -->
+      <div class="bg-ink px-8 py-6 flex items-center justify-between">
+        <h2 class="font-serif text-xl text-white font-light">Acceso restringido</h2>
+        <button onclick="closeAdminLogin()" class="text-white/40 hover:text-white text-xl leading-none px-1">✕</button>
+      </div>
+      <!-- Body -->
+      <div class="px-8 py-8">
+        <p class="text-xs text-muted uppercase tracking-widest mb-6">
+          🔒 Solo el administrador puede editar el sitio
+        </p>
+        <div class="flex flex-col gap-4">
+          <div class="form-group">
+            <label>Contraseña</label>
+            <input type="password" id="adminPassInput"
+                   placeholder="Ingresa tu contraseña"
+                   onkeydown="if(event.key==='Enter') verifyPassword()">
+          </div>
+          <div id="loginError"
+               class="hidden text-xs text-red-500 bg-red-50 border border-red-200 px-3 py-2">
+            ❌ Contraseña incorrecta. Intenta de nuevo.
+          </div>
+          <button onclick="verifyPassword()" class="btn-primary py-3 text-center">
+            Entrar al panel →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       MODAL: PANEL ADMIN
+  ═══════════════════════════════════════ -->
+  <div id="adminOverlay"
+       class="hidden fixed inset-0 bg-ink/80 z-[200] overflow-y-auto py-8 px-4">
+    <div class="bg-white w-full max-w-4xl mx-auto shadow-2xl">
+
+      <!-- Header -->
+      <div class="bg-ink px-8 py-5 flex items-center justify-between sticky top-0 z-10">
+        <h2 class="font-serif text-2xl text-white font-light">✏️ Panel de Edición — Festín de Amor</h2>
+        <div class="flex gap-3 items-center">
+          <button onclick="changePassword()"
+                  class="text-white/40 hover:text-white text-xs tracking-widest uppercase border border-white/20 px-3 py-2">
+            🔑 Cambiar clave
+          </button>
+          <button onclick="closeAdmin()" class="text-white/40 hover:text-white text-2xl leading-none px-2">✕</button>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="flex border-b border-gray-100 px-8">
+        <button class="admin-tab active" data-atab="productos" onclick="showAdminTab('productos', this)">📦 Productos</button>
+        <button class="admin-tab"        data-atab="hero"      onclick="showAdminTab('hero', this)"     >🖼️ Imagen Hero</button>
+        <button class="admin-tab"        data-atab="nosotros"  onclick="showAdminTab('nosotros', this)" >📷 Foto Nosotros</button>
+      </div>
+
+      <!-- ── TAB: PRODUCTOS ── -->
+      <div class="admin-section active p-8" id="atab-productos">
+        <div class="bg-pinklt/60 border border-rose/15 px-4 py-3 text-xs text-muted leading-relaxed mb-6">
+          💡 Selecciona una categoría → agrega o edita productos → Guardar. Los cambios se guardan automáticamente.
+        </div>
+
+        <!-- Selector de categoría -->
+        <div class="flex items-center gap-4 mb-5">
+          <label class="admin-label">Categoría</label>
+          <select id="adminCatSelect" onchange="loadAdminProducts()"
+                  class="border border-gray-200 px-4 py-2 font-sans text-sm focus:border-rose focus:outline-none">
+            <option value="tortas">🎂 Tortas</option>
+            <option value="rollitos">🌀 Rollitos de Canela</option>
+            <option value="brownies">🍫 Brownies</option>
+            <option value="postres">🍮 Postres</option>
+            <option value="especiales">🎁 Especiales</option>
+          </select>
+        </div>
+
+        <button onclick="showProductForm()"
+                class="flex items-center gap-2 bg-ink text-white px-5 py-2.5
+                       text-xs tracking-widest uppercase hover:bg-rose transition-colors mb-6">
+          + Agregar producto
+        </button>
+
+        <!-- Lista de productos -->
+        <div id="adminProductList" class="flex flex-col gap-3 mb-6"></div>
+
+        <!-- Formulario agregar/editar -->
+        <div id="productFormWrap" class="hidden bg-gray-50 border border-gray-100 p-7">
+          <h3 class="font-serif text-xl text-ink mb-6" id="formTitle">Agregar producto</h3>
+          <div class="flex flex-col gap-5">
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="form-group"><label>Nombre del producto</label><input type="text" id="pName" placeholder="Ej: Torta de Chocolate"></div>
+              <div class="form-group"><label>Precio</label><input type="text" id="pPrice" placeholder="Ej: 120 Bs"></div>
+            </div>
+
+            <div class="form-group"><label>Descripción</label>
+              <textarea id="pDesc" class="h-20" placeholder="Describe el producto: relleno, características especiales..."></textarea>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="form-group">
+                <label>Etiqueta (opcional)</label>
+                <select id="pBadge">
+                  <option value="">Sin etiqueta</option>
+                  <option value="Popular">Popular</option>
+                  <option value="Nuevo">Nuevo</option>
+                  <option value="Top">Top</option>
+                  <option value="Especial">Especial</option>
+                  <option value="Limitado">Limitado</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Imagen del producto</label>
+                <div id="uploadArea"
+                     class="border-2 border-dashed border-rose/25 bg-pinklt/30 p-5
+                            text-center cursor-pointer hover:border-rose/60 transition-colors relative"
+                     onclick="document.getElementById('pImg').click()">
+                  <input type="file" id="pImg" accept="image/*"
+                         onchange="previewProductImg(this)" class="hidden">
+                  <img id="imgPreview" src="" alt="" class="w-full max-h-36 object-cover hidden mb-2 rounded" />
+                  <div id="uploadPrompt">
+                    <div class="text-3xl text-rose/25 mb-1">📷</div>
+                    <p class="text-xs text-muted">Haz clic para subir una foto</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-3">
+              <button onclick="saveProduct()" class="btn-primary px-8 py-3">💾 Guardar producto</button>
+              <button onclick="hideProductForm()"
+                      class="border border-gray-200 text-muted px-6 py-3 text-xs
+                             tracking-widest uppercase hover:border-gray-400 transition-colors">
+                Cancelar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TAB: HERO ── -->
+      <div class="admin-section p-8" id="atab-hero">
+        <div class="bg-pinklt/60 border border-rose/15 px-4 py-3 text-xs text-muted mb-6">
+          💡 Esta imagen aparece de fondo en la sección principal de tu página.
+        </div>
+        <div class="form-group mb-6"><label>Imagen de portada principal</label>
+          <div class="border-2 border-dashed border-rose/25 bg-pinklt/30 p-6 text-center cursor-pointer hover:border-rose/60 transition-colors relative"
+               onclick="document.getElementById('heroUpload').click()">
+            <input type="file" id="heroUpload" accept="image/*"
+                   onchange="updateHeroImg(this)" class="hidden">
+            <img id="heroAdminPreview" src="" alt="" class="w-full max-h-52 object-cover hidden mb-3 rounded" />
+            <div id="heroUploadPrompt">
+              <div class="text-4xl text-rose/20 mb-2">🖼️</div>
+              <p class="text-sm text-muted">Haz clic para subir la imagen de portada</p>
+            </div>
+          </div>
+        </div>
+        <button onclick="closeAdmin()" class="btn-primary px-8 py-3">✓ Listo</button>
+      </div>
+
+      <!-- ── TAB: NOSOTROS ── -->
+      <div class="admin-section p-8" id="atab-nosotros">
+        <div class="bg-pinklt/60 border border-rose/15 px-4 py-3 text-xs text-muted mb-6">
+          💡 Esta imagen aparece en la sección "Nosotros / Nuestra historia".
+        </div>
+        <div class="form-group mb-6"><label>Foto del local o del equipo</label>
+          <div class="border-2 border-dashed border-rose/25 bg-pinklt/30 p-6 text-center cursor-pointer hover:border-rose/60 transition-colors relative"
+               onclick="document.getElementById('aboutUpload').click()">
+            <input type="file" id="aboutUpload" accept="image/*"
+                   onchange="updateAboutImg(this)" class="hidden">
+            <img id="aboutAdminPreview" src="" alt="" class="w-full max-h-52 object-cover hidden mb-3 rounded" />
+            <div id="aboutUploadPrompt">
+              <div class="text-4xl text-rose/20 mb-2">📷</div>
+              <p class="text-sm text-muted">Haz clic para subir una foto del local o equipo</p>
+            </div>
+          </div>
+        </div>
+        <button onclick="closeAdmin()" class="btn-primary px-8 py-3">✓ Listo</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       SCRIPTS
+  ═══════════════════════════════════════ -->
+  <script src="images.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+
+</body>
+</html>

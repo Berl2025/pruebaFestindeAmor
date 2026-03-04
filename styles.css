@@ -1,0 +1,483 @@
+/* ═══════════════════════════════════════════════════
+   FESTÍN DE AMOR — styles.css
+   Animaciones, fuentes y componentes personalizados
+   que complementan las clases de Tailwind CSS
+═══════════════════════════════════════════════════ */
+
+/* ── Variables de color (complementan Tailwind) ── */
+:root {
+  --rose:    #C45E6E;
+  --blush:   #E8A4B0;
+  --cream:   #FDF8F3;
+  --warm:    #FAF4EE;
+  --caramel: #C8813B;
+  --ink:     #1A1010;
+  --muted:   #8A6B72;
+  --border:  rgba(196, 94, 110, 0.15);
+}
+
+/* ── Scrollbar personalizado ── */
+::-webkit-scrollbar          { width: 6px; }
+::-webkit-scrollbar-track    { background: var(--cream); }
+::-webkit-scrollbar-thumb    { background: var(--blush); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--rose); }
+
+/* ══════════════════════════════════════
+   NAVBAR
+══════════════════════════════════════ */
+.nav-link {
+  font-size: 0.73rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 3px;
+  transition: color 0.2s;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--rose);
+  transition: width 0.3s;
+}
+.nav-link:hover          { color: var(--rose); }
+.nav-link:hover::after   { width: 100%; }
+
+.nav-link-mob {
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 6px 0;
+  display: block;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.2s;
+}
+.nav-link-mob:hover { color: var(--rose); }
+
+/* Navbar scroll shrink */
+#navbar.scrolled { padding-top: 12px !important; padding-bottom: 12px !important; }
+
+/* ══════════════════════════════════════
+   HERO ANIMACIONES
+══════════════════════════════════════ */
+.hero-label  { opacity: 0; animation: fadeUp 0.8s 0.3s forwards; }
+.hero-title  { opacity: 0; animation: fadeUp 0.8s 0.5s forwards; }
+.hero-sub    { opacity: 0; animation: fadeUp 0.8s 0.7s forwards; }
+.hero-btns   { opacity: 0; animation: fadeUp 0.8s 0.9s forwards; }
+
+.scroll-hint { animation: bounce 2.2s ease-in-out infinite; }
+
+/* ══════════════════════════════════════
+   BOTONES
+══════════════════════════════════════ */
+.btn-primary {
+  display: inline-block;
+  background: var(--rose);
+  color: white;
+  padding: 13px 34px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn-primary:hover { background: var(--caramel); transform: translateY(-2px); }
+
+.btn-outline {
+  display: inline-block;
+  background: transparent;
+  color: white;
+  padding: 13px 34px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.btn-outline:hover { border-color: white; transform: translateY(-2px); }
+
+/* ══════════════════════════════════════
+   HELPERS DE SECCIÓN
+══════════════════════════════════════ */
+.section-label {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.section-desc {
+  font-size: 0.88rem;
+  line-height: 1.9;
+  color: var(--muted);
+  max-width: 480px;
+}
+
+.divider {
+  width: 44px;
+  height: 1px;
+  background: var(--rose);
+  margin: 20px 0;
+}
+
+/* ══════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ══════════════════════════════════════
+   CATEGORÍAS — TABS
+══════════════════════════════════════ */
+.cat-tab {
+  padding: 14px 26px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+}
+.cat-tab.active,
+.cat-tab:hover {
+  color: var(--rose);
+  border-bottom-color: var(--rose);
+}
+
+.cat-panel {
+  display: none;
+  animation: fadeIn 0.35s ease;
+}
+.cat-panel.active { display: block; }
+
+/* ══════════════════════════════════════
+   GRID Y TARJETAS DE PRODUCTOS
+══════════════════════════════════════ */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+.product-card {
+  background: white;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 52px rgba(196, 94, 110, 0.14);
+}
+
+.product-img {
+  height: 230px;
+  overflow: hidden;
+  background: #f5e8eb;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.product-card:hover .product-img img { transform: scale(1.05); }
+
+.product-badge {
+  position: absolute;
+  top: 12px; right: 12px;
+  background: var(--rose);
+  color: white;
+  font-size: 0.57rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  z-index: 2;
+}
+
+.empty-cat {
+  text-align: center;
+  padding: 60px 24px;
+  color: var(--muted);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+.empty-cat small {
+  display: block;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 8px;
+  color: var(--blush);
+}
+
+/* ══════════════════════════════════════
+   STATS (Nosotros)
+══════════════════════════════════════ */
+.stat-box {
+  border-left: 2px solid var(--rose);
+  padding-left: 18px;
+}
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.1rem;
+  color: var(--rose);
+  line-height: 1;
+  margin-bottom: 3px;
+}
+.stat-lbl {
+  font-size: 0.67rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ══════════════════════════════════════
+   PEDIDOS CARDS
+══════════════════════════════════════ */
+.pedido-card {
+  padding: 44px 32px;
+  background: #1A1010;
+  text-align: center;
+  transition: background 0.3s;
+}
+.pedido-card:hover { background: rgba(196, 94, 110, 0.07); }
+
+/* ══════════════════════════════════════
+   TESTIMONIOS
+══════════════════════════════════════ */
+.testimonial-card {
+  background: white;
+  padding: 36px 32px;
+  border-bottom: 3px solid transparent;
+  text-align: left;
+  transition: border-color 0.3s;
+}
+.testimonial-card:hover { border-bottom-color: var(--rose); }
+
+/* ══════════════════════════════════════
+   FORMULARIO DE CONTACTO
+══════════════════════════════════════ */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.form-group label,
+.admin-label {
+  font-size: 0.63rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 12px 15px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 300;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--rose);
+}
+.form-group textarea { resize: vertical; }
+
+.ci-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+.footer-col-title {
+  font-size: 0.61rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blush);
+  margin-bottom: 18px;
+  font-weight: 400;
+}
+.footer-link {
+  color: rgba(255,255,255,0.35);
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: color 0.2s;
+  display: block;
+}
+.footer-link:hover { color: var(--blush); }
+
+/* ══════════════════════════════════════
+   PANEL ADMIN — TABS
+══════════════════════════════════════ */
+.admin-tab {
+  padding: 12px 20px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.71rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #999;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.admin-tab.active,
+.admin-tab:hover {
+  color: var(--rose);
+  border-bottom-color: var(--rose);
+}
+
+.admin-section { display: none; }
+.admin-section.active { display: block; }
+
+/* Admin product list item */
+.admin-product-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
+  padding: 12px 16px;
+}
+.api-thumb {
+  width: 54px; height: 54px;
+  object-fit: cover;
+  border-radius: 2px;
+  flex-shrink: 0;
+  background: #f5e8eb;
+}
+.api-thumb-empty {
+  width: 54px; height: 54px;
+  background: #f5e8eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ddd;
+  font-size: 1.3rem;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.api-name {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.api-desc {
+  font-size: 0.73rem;
+  color: #aaa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+}
+.api-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  color: var(--rose);
+  flex-shrink: 0;
+  margin-right: 10px;
+}
+.btn-edit-p, .btn-del-p {
+  background: none;
+  border: 1px solid #e0e0e0;
+  padding: 5px 11px;
+  font-size: 0.67rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: 'Jost', sans-serif;
+  transition: all 0.2s;
+}
+.btn-edit-p:hover { border-color: var(--rose); color: var(--rose); }
+.btn-del-p:hover  { border-color: #e55; color: #e55; }
+
+/* ══════════════════════════════════════
+   ANIMACIONES KEYFRAMES
+══════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media (max-width: 768px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+  .cat-tab { padding: 11px 16px; font-size: 0.67rem; }
+
+  /* Panels padding reducido */
+  .cat-panel { padding-left: 16px !important; padding-right: 16px !important; }
+}
